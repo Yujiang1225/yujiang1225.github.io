@@ -12,16 +12,16 @@ async function connect(){
   if(!window.showDirectoryPicker){alert('请用最新版 Chrome 或 Edge 打开 HTTPS 网页。当前浏览器不支持本地文件夹连接。');return}
   try{
     rootHandle=await window.showDirectoryPicker({id:'resume-workbench',mode:'readwrite'});
-    storeHandle=await rootHandle.getDirectoryHandle(DATA_DIR,{create:true});
-    await load(); setStatus(`已连接：${rootHandle.name}/${DATA_DIR}`); render();
-  }catch(e){if(e.name!=='AbortError')alert(`连接失败：${e.message}`)}
+    storeHandle=rootHandle.name===DATA_DIR ? rootHandle : await rootHandle.getDirectoryHandle(DATA_DIR,{create:true});
+    await load(); setStatus(`已读取本地资料：${data.projects.length} 个项目、${data.resumes.length} 份简历`); render();
+  }catch(e){rootHandle=null;storeHandle=null;setStatus('尚未连接本地资料');if(e.name!=='AbortError')alert(`连接失败：${e.message}`)}
 }
 async function load(){
-  try{const h=await storeHandle.getFileHandle(DATA_FILE);data=JSON.parse(await (await h.getFile()).text())}catch(e){if(e.name!=='NotFoundError')throw e;await save()}
+  try{const h=await storeHandle.getFileHandle(DATA_FILE);data=JSON.parse(await (await h.getFile()).text())}catch(e){if(e.name!=='NotFoundError')throw e;throw Error(`没有找到 ${DATA_FILE}。请选择“创新知识”或其中的“${DATA_DIR}”文件夹。`)}
   for(const k of ['projects','jobs','references','resumes']) data[k] ||= [];
   data.profile ||= {};
 }
-async function save(){if(!storeHandle)throw Error('请先连接本地文件夹');const h=await storeHandle.getFileHandle(DATA_FILE,{create:true});const w=await h.createWritable();await w.write(JSON.stringify(data,null,2));await w.close();setStatus(`已保存到：${rootHandle.name}/${DATA_DIR}`)}
+async function save(){if(!storeHandle)throw Error('请先连接本地文件夹');const h=await storeHandle.getFileHandle(DATA_FILE,{create:true});const w=await h.createWritable();await w.write(JSON.stringify(data,null,2));await w.close();setStatus(`已保存：${data.projects.length} 个项目、${data.resumes.length} 份简历`)}
 function requireFolder(){if(!storeHandle){alert('请先连接“创新知识”文件夹');return false}return true}
 function render(){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
