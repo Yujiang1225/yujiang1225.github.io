@@ -1,0 +1,11 @@
+{
+  "name": "项目汇总",
+  "short_name": "项目汇总",
+  "start_url": "/project-summary/",
+  "scope": "/project-summary/",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#2358c8",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
+
