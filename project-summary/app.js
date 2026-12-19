@@ -28,7 +28,8 @@ async function load(){
   for(const k of ['projects','jobs','references','resumes','directions']) data[k] ||= [];
   data.profile ||= {};
 }
-async function save(){if(!storeHandle)throw Error('请先连接本地文件夹');const h=await storeHandle.getFileHandle(DATA_FILE,{create:true});const w=await h.createWritable();await w.write(JSON.stringify(data,null,2));await w.close();setStatus(`已保存：${data.projects.length} 个项目、${data.resumes.length} 份简历`)}
+async function syncJobExcel(){const handle=await storeHandle.getFileHandle('岗位投递汇总.xlsx',{create:true});const writer=await handle.createWritable();try{await writer.write(JobExcel.bytes(data.jobs));await writer.close()}catch(error){try{await writer.abort()}catch{}throw error}}
+async function save(){if(!storeHandle)throw Error('请先连接本地文件夹');const h=await storeHandle.getFileHandle(DATA_FILE,{create:true});const w=await h.createWritable();await w.write(JSON.stringify(data,null,2));await w.close();let excelSaved=true;try{await syncJobExcel()}catch{excelSaved=false}setStatus(excelSaved?'已保存本地资料，Excel已同步':'本地资料已保存；Excel未同步，请关闭表格后重试');return {excelSaved}}
 function requireFolder(){if(!storeHandle){alert('请先连接“创新知识”文件夹');return false}return true}
 function render(){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
