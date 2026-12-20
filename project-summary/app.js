@@ -1,7 +1,12 @@
 const DATA_DIR = '求职工作台数据';
 const DATA_FILE = 'workspace.json';
 let rootHandle = null, storeHandle = null, data = {profile:{},projects:[],jobs:[],references:[],resumes:[],directions:[]}, page = 'overview', editing = null;
-let savedMainHandle = null;
+let savedMainHandle = null, dataLoaded=false;
+const viewState={scrolls:{}};
+function persistView(){try{sessionStorage.setItem('project-summary-view',JSON.stringify({page,filters:jobFilters,scrolls:viewState.scrolls}))}catch{}}
+function restoreView(){try{const v=JSON.parse(sessionStorage.getItem('project-summary-view')||'{}');if(['overview','profile','directions','projects','jobs','references','resumes'].includes(v.page))page=v.page;for(const k of Object.keys(jobFilters))if(typeof v.filters?.[k]==='string')jobFilters[k]=v.filters[k];for(const [k,n] of Object.entries(v.scrolls||{}))if(Number.isFinite(n)&&n>=0)viewState.scrolls[k]=n}catch{}}
+function showEditor(){render();$('#main').querySelector('form')?.scrollIntoView({block:'start',behavior:'instant'})}
+async function persistRecord(type,obj){const original=data[type];const i=original.findIndex(x=>x.id===obj.id);data[type]=i<0?[...original,obj]:original.map((x,n)=>n===i?obj:x);editing=null;render();try{await save()}catch(error){data[type]=original;render();alert('保存失败，已恢复原记录：'+error.message)}}
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => crypto.randomUUID();
@@ -28,14 +33,16 @@ async function connect(force=false){
 async function load(){
   try{const h=await storeHandle.getFileHandle(DATA_FILE);data=JSON.parse(await (await h.getFile()).text())}catch(e){if(e.name!=='NotFoundError')throw e;throw Error(`没有找到 ${DATA_FILE}。请选择“创新知识”或其中的“${DATA_DIR}”文件夹。`)}
   for(const k of ['projects','jobs','references','resumes','directions']) data[k] ||= [];
-  data.profile ||= {};
+  data.profile ||= {};dataLoaded=true;
 }
-async function syncJobExcel(){const handle=await storeHandle.getFileHandle('岗位投递汇总.xlsx',{create:true});const writer=await handle.createWritable();try{await writer.write(JobExcel.bytes(data.jobs));await writer.close()}catch(error){try{await writer.abort()}catch{}throw error}}
-async function save(){if(!storeHandle)throw Error('请先连接本地文件夹');const h=await storeHandle.getFileHandle(DATA_FILE,{create:true});const w=await h.createWritable();await w.write(JSON.stringify(data,null,2));await w.close();let excelSaved=true;try{await syncJobExcel()}catch{excelSaved=false}setStatus(excelSaved?'已保存本地资料，Excel已同步':'本地资料已保存；Excel未同步，请关闭表格后重试');return {excelSaved}}
+async function syncJobExcel(jobs=data.jobs){const handle=await storeHandle.getFileHandle('岗位投递汇总.xlsx',{create:true});const writer=await handle.createWritable();try{await writer.write(JobExcel.bytes(jobs));await writer.close()}catch(error){try{await writer.abort()}catch{}throw error}}
+let pendingSave=Promise.resolve();
+function save(){if(!storeHandle)return Promise.reject(Error('请先连接本地文件夹'));const snapshot=JSON.stringify(data,null,2),jobs=JSON.parse(snapshot).jobs;const task=pendingSave.then(async()=>{const h=await storeHandle.getFileHandle(DATA_FILE,{create:true});const w=await h.createWritable();await w.write(snapshot);await w.close();let excelSaved=true;try{await syncJobExcel(jobs)}catch{excelSaved=false}setStatus(excelSaved?'已保存本地资料，Excel已同步':'本地资料已保存；Excel未同步，请关闭表格后重试');return {excelSaved}});pendingSave=task.catch(()=>{});return task}
 function requireFolder(){if(!storeHandle){alert('请先连接“创新知识”文件夹');return false}return true}
 function render(){
+  const scroll=viewState.scrolls[page]||0;
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-  const views={overview,profile,directions,projects,jobs,references,resumes};$('#main').innerHTML=views[page](); bind();
+  const views={overview,profile,directions,projects,jobs,references,resumes};$('#main').innerHTML=views[page](); bind();$('#main').scrollTop=scroll;persistView();
 }
 function overview(){return title('你的求职资料，一处管理','数据保存在你选择的本地文件夹；网页只负责展示和编辑。')+`<div class="notice">请在电脑的 Chrome 或 Edge 中打开网页，点击“连接本地文件夹”，选择“${DATA_DIR}”文件夹。页面应显示“已读取本地资料：6 个项目、2 份简历”。建议在 Chrome 中将网页安装为应用。首次恢复时若浏览器提供“每次访问都允许”，请选择该项；以后会自动读取。若浏览器撤销权限，点击“恢复本地连接”即可。我在对话中更新本地 JSON 后，点击“重新读取本地资料”。</div><div class="toolbar"><button id="reload">重新读取本地资料</button><button id="backup">下载 JSON 备份</button></div><div class="grid"><div class="card"><h2>${data.projects.length} 个项目经历</h2><p>把职责、行动和结果拆开记录，供不同岗位选用。</p></div><div class="card"><h2>${data.jobs.filter(isRetainedGuiyang).length} 条贵阳保留岗位</h2><p>贵阳完整保留；外地 ${data.jobs.filter(x=>!isRetainedGuiyang(x)&&screeningStatus(x)==='优先核实').length} 条优先核实线索。候选池共 ${data.jobs.length} 条。</p></div><div class="card"><h2>${data.resumes.length} 份简历版本</h2><p>针对岗位选择项目，编辑并导出 PDF。</p></div></div><div class="card"><h2>推荐流程</h2><p>① 完善个人资料和项目经历　② 收集岗位要求　③ 新建简历版本并选择项目　④ 检查内容与版式　⑤ 打印为 PDF。</p></div>`}
 function profile(){let p=data.profile;return title('我的资料','维护基础资料和工作经历；各方向的概述与软件及工具应用在“求职方向”中编辑。')+`<form id="profile-form" class="card"><div class="form-grid">${fields([['name','姓名'],['headline','当前简介'],['phone','电话'],['email','邮箱'],['qualifications','资质'],['education','教育背景','textarea'],['summary','个人概述','textarea'],['experience','工作经历','textarea']],p)}</div><div class="row-actions"><button class="primary">保存资料</button></div></form>`}
@@ -69,10 +76,9 @@ async function deleteRecord(type,id){
  const suffix=type==='references'?'删除后将从参考资料中移除，本地原文件仍保留。':'删除后将从列表中移除。';
  if(!confirm('确定删除“'+name+'”？'+suffix))return;
  data[type]=original.filter(x=>x.id!==id);
- try{await save()}catch(e){data[type]=original;alert('删除未保存，记录已保留：'+e.message);return}
+ if(editing?.type===type&&editing.id===id)editing=null;render();
+ try{await save()}catch(e){data[type]=original;render();alert('删除未保存，记录已保留：'+e.message);return}
  if(type==='references'&&referenceImageUrls.has(id)){URL.revokeObjectURL(referenceImageUrls.get(id));referenceImageUrls.delete(id)}
- if(editing?.type===type&&editing.id===id)editing=null;
- render();
 }
 function bind(){
   bindJobFilters();
@@ -80,12 +86,12 @@ function bind(){
   $('#reload')?.addEventListener('click',async()=>{if(!requireFolder())return;await load();render()});
   $('#backup')?.addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='项目汇总备份.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
   $('#profile-form')?.addEventListener('submit',async e=>{e.preventDefault();if(!requireFolder())return;data.profile={...data.profile,...Object.fromEntries(new FormData(e.target))};await save();render()});
-  document.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>{if(!requireFolder())return;editing={type:b.dataset.new,id:null,kind:b.dataset.kind};render()});
-  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{editing={type:b.dataset.edit,id:b.dataset.id};render()});
+  document.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>{if(!requireFolder())return;editing={type:b.dataset.new,id:null,kind:b.dataset.kind};showEditor()});
+  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{editing={type:b.dataset.edit,id:b.dataset.id};showEditor()});
   document.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{editing=null;render()});
   document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteRecord(b.dataset.delete,b.dataset.id));
-  document.querySelectorAll('.collection-form').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const type=f.dataset.type;const obj=Object.fromEntries(new FormData(f));obj.id=editing.id||uid();const i=data[type].findIndex(x=>x.id===obj.id);if(i<0)data[type].push(obj);else data[type][i]={...data[type][i],...obj};await save();editing=null;render()});
-  $('#resume-form')?.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));o.projectIds=[...f.querySelectorAll('[name=project]:checked')].map(x=>x.value);delete o.project;o.id=editing.id||uid();const i=data.resumes.findIndex(x=>x.id===o.id);const stamped=stampResume(i<0?null:data.resumes[i],o);if(i<0)data.resumes.push(stamped);else data.resumes[i]=stamped;await save();editing=null;render()});
+  document.querySelectorAll('.collection-form').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const type=f.dataset.type;const obj=Object.fromEntries(new FormData(f));obj.id=editing.id||uid();const previous=data[type].find(x=>x.id===obj.id);await persistRecord(type,{...previous,...obj})});
+  $('#resume-form')?.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));o.projectIds=[...f.querySelectorAll('[name=project]:checked')].map(x=>x.value);delete o.project;o.id=editing.id||uid();const i=data.resumes.findIndex(x=>x.id===o.id);const stamped=stampResume(i<0?null:data.resumes[i],o);await persistRecord('resumes',stamped)});
   document.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>{const r=data.resumes.find(x=>x.id===b.dataset.preview);$('#preview').innerHTML=preview(r);$('#preview').scrollIntoView({behavior:'smooth'});if(r.format==='a4-document-v1'){setupDocumentPreview(r);return}$('#print').onclick=()=>{document.body.classList.add('print-resume');window.print()};$('#download-html').onclick=()=>{const html=`<!doctype html><meta charset="utf-8"><title>${esc(r.name)}</title><style>body{font-family:Arial,"Microsoft YaHei",sans-serif;max-width:800px;margin:40px auto;line-height:1.6}h2{border-bottom:1px solid #aaa}</style>${$('#resume-sheet').outerHTML}`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=`${r.name||'简历'}.html`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}});
   $('#upload-btn')?.addEventListener('click',()=>{if(requireFolder())$('#upload').click()});
 }
@@ -93,6 +99,9 @@ $('#connect').onclick=()=>connect(!!storeHandle);
 window.addEventListener('afterprint',()=>document.body.classList.remove('print-resume'));
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{page=b.dataset.page;editing=null;render()});
 $('#upload').onchange=async e=>{const dir=await storeHandle.getDirectoryHandle('资料',{create:true});for(const file of e.target.files){const h=await dir.getFileHandle(file.name,{create:true}),w=await h.createWritable();await w.write(file);await w.close();data.references.push({id:uid(),name:file.name,kind:'上传文件',source:`${DATA_DIR}/资料/${file.name}`,notes:''})}await save();e.target.value='';render()};
+restoreView();
+$('#main').addEventListener('scroll',()=>{if(dataLoaded){viewState.scrolls[page]=$('#main').scrollTop;persistView()}},{passive:true});
+window.addEventListener('pagehide',persistView);
 render();restore();
 
 
