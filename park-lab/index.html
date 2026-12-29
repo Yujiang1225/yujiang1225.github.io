@@ -68,7 +68,7 @@ textarea:focus-visible{outline:none}
 #bar .tabs{margin:0 0 0 16px}
 #bar .tabs .active{box-shadow:inset 0 -2px #222}
 </style>
-<aside><div class="logo" id="brand"></div><nav id="nav"></nav><hr><div class="cap">我的记录</div><button onclick="openPanelMode('memory')">历史问答</button><hr><div class="cap">模拟对话</div><div id="recent"></div><hr><button onclick="openPanelMode('settings')"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none"><path d="M2 5H18M2 10H18M2 15H18"/><g fill="white"><circle cx="7" cy="5" r="2"/><circle cx="13" cy="10" r="2"/><circle cx="7" cy="15" r="2"/></g></svg>设置</button></aside>
+<aside><div class="logo" id="brand"></div><nav id="nav"></nav><hr><div class="cap">我的记录</div><button onclick="openPanelMode('memory')">历史问答</button><hr><details><summary class="cap">演练记录</summary><div id="recent"></div></details><div style="flex:1"></div><hr><button onclick="openPanelMode('settings')"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none"><path d="M2 5H18M2 10H18M2 15H18"/><g fill="white"><circle cx="7" cy="5" r="2"/><circle cx="13" cy="10" r="2"/><circle cx="7" cy="15" r="2"/></g></svg>设置</button></aside>
 <main><div id="bar"></div><div id="knowledge" hidden></div><div id="body"></div></main><div id="note"></div>
 <script>
 let D,T=1,tm
@@ -334,7 +334,7 @@ function knowledgeNav(){
   $('bar').innerHTML='<b>设置</b><button onclick="openPanelMode(\'chat\')">返回问答</button>'
   return
  }
- $('bar').innerHTML='<button title="切换侧栏" onclick="document.body.classList.toggle(\'compact\')">'+icon(9)+'</button><b>知识问答</b>'+buttons(['规范与标准','模拟案例'],mode==='sample'?1:0,'switchMode')+(mode==='sample'?'<button class="sp" onclick="thread={turns:[]};show(0)">新对话</button>':'<button class="sp" onclick="connectEngine()">重新连接</button>')
+ $('bar').innerHTML='<button title="切换侧栏" onclick="document.body.classList.toggle(\'compact\')">'+icon(9)+'</button><b>知识问答</b>'+(mode==='sample'?buttons(['规范与标准','案例演练'],1,'switchMode'):'')+(mode==='sample'?'<button class="sp" onclick="thread={turns:[]};show(0)">新对话</button>':'<button class="sp" onclick="connectEngine()">重新连接</button>')
 }
 
 const paths=[
@@ -365,7 +365,7 @@ function saveTalk(){
  sidebar()
 }
 function sidebar(){
- $('nav').innerHTML=titles.map((s,j)=>'<button class="'+(T===j?'on':'')+'" onclick="section=\'chat\';show('+j+')">'+icon(j)+s+'<small>'+(j===2?db.pending.length:j===1?D.items.length:'')+'</small></button>').join('')
+ $('nav').innerHTML=titles.map((s,j)=>'<button class="'+(T===j?'on':'')+'" onclick="section=\'chat\';mode=\'knowledge\';show('+j+')">'+icon(j)+s+'<small>'+(j===2?db.pending.length:j===1?D.items.length:'')+'</small></button>').join('')
  $('recent').innerHTML=chats.map((c,k)=>'<button class="'+(thread===c&&T===0?'on':'')+'" onclick="thread=chats['+k+'];switchMode(1)">'+e(c.turns[0].q)+'</button>').join('')||'<small style="padding:12px">暂无对话</small>'
 }
 function show(i){
@@ -387,7 +387,7 @@ function show(i){
   return
  }
  if(i===2){$('body').innerHTML='<section><h1>案例审核</h1><p class="muted">完成项目核查并提交案例后，在此审核。发布后自动匹配其他项目。</p>'+(db.pending.map(x=>card(x,true)).join('')||'暂无待审核案例')+'</section><section><h2>发布记录 · '+db.cases.length+'</h2>'+db.cases.map(x=>caseInfo(x,active(x))).join('')+'</section>';return}
- $('body').innerHTML='<h1>案例库</h1><input id="search" type="search" style="width:100%" placeholder="按部位、问题或项目查找" oninput="libraryView()"><div id="hits"></div>'
+ $('body').innerHTML='<h1>案例库</h1><section><h2>项目记录</h2><p>仅从本机资料库读取，包含来源、历史意见与核查草案。</p><button class="primary" onclick="openPanelMode(\'field\')">查看项目案例</button></section><details><summary>独立演练数据</summary><button onclick="switchMode(1)">案例演练</button> <input id="search" type="search" style="width:100%" placeholder="按部位、问题或项目查找" oninput="libraryView()"><div id="hits"></div></details>'
  libraryView()
 }
 function selectTab(i){
