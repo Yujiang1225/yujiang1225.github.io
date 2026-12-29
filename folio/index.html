@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>FISH · 作品集</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0056ff;color:white;height:100dvh;display:grid;place-items:center;font:14px/1.6 system-ui,sans-serif}
+main{text-align:center}b{font:600 16px Arial;letter-spacing:.18em}
+p{margin:12px 0;color:#e3e7fc}
+progress{display:block;margin:20px auto;width:160px;height:4px;border:none;accent-color:white}
+progress::-webkit-progress-bar{background:#ffffff40}
+progress::-webkit-progress-value{background:white}
+button{font:inherit;color:white;border:1px solid #ffffff90;background:none;padding:6px 20px;border-radius:30px;cursor:pointer}
+iframe{position:fixed;inset:0;border:0;width:100%;height:100%;background:#0056ff}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main aria-live="polite"><b>FISH</b><p>正在打开作品集</p><progress aria-label="加载进度"></progress><button hidden onclick="location.reload()">重试</button></main>
+<script>
+const label=document.querySelector('p'),meter=document.querySelector('progress')
+function fail(text,retry=false){
+ label.textContent=text
+ meter.hidden=true
+ document.querySelector('button').hidden=!retry
+}
+async function start(){
+ const code=location.hash.slice(1)
+ if(!/^[a-f0-9]{48}$/.test(code))return fail('请使用完整的分享链接打开作品集')
+ if(!window.crypto?.subtle||!window.DecompressionStream)return fail('请使用新版浏览器打开此链接')
+ const secret=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code))
+ const key=await crypto.subtle.importKey('raw',secret,'AES-GCM',false,['decrypt'])
+ const res=await fetch('./edition.bin?v=993352c4a8802a2e',{cache:'no-cache',referrerPolicy:'no-referrer'})
+ if(!res.ok)throw Error('load')
+ const parts=[],stream=res.body.getReader()
+ meter.max=Number(res.headers.get('Content-Length'))||10305380
+ for(;;){
+  const {done,value}=await stream.read()
+  if(done)break
+  parts.push(value)
+  meter.value+=value.length
+ }
+ const buf=await new Blob(parts).arrayBuffer()
+ if(buf.byteLength<32)throw Error('load')
+ let bytes
+ try{
+  bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(buf,0,12)},key,new Uint8Array(buf,12))
+ }catch{return fail('链接不完整或内容加载失败，请核对链接后重试',true)}
+ const html=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+ const url=URL.createObjectURL(new Blob([await new Response(html).arrayBuffer()],{type:'text/html;charset=utf-8'}))
+ const frame=document.createElement('iframe')
+ frame.title='AI 产品经理作品集'
+ frame.setAttribute('allow','clipboard-write')
+ frame.src=url
+ frame.onload=()=>{document.title=frame.contentDocument.title;document.querySelector('main')?.remove()}
+ document.body.append(frame)
+}
+window.addEventListener('hashchange',()=>location.reload())
+start().catch(()=>fail('作品集加载失败，请检查网络后重试',true))
+</script>
+</body>
+</html>
