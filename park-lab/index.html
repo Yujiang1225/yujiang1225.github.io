@@ -68,7 +68,7 @@ textarea:focus-visible{outline:none}
 #bar .tabs{margin:0 0 0 16px}
 #bar .tabs .active{box-shadow:inset 0 -2px #222}
 </style>
-<aside><div class="logo" id="brand"></div><nav id="nav"></nav><hr><div class="cap">最近对话</div><div id="recent"></div><hr><small style="padding:8px">本机知识库 · 项目模拟<br>最近对话仅列模拟记录</small></aside>
+<aside><div class="logo" id="brand"></div><nav id="nav"></nav><hr><div class="cap">我的记录</div><button onclick="openPanelMode('memory')">历史问答</button><hr><div class="cap">模拟对话</div><div id="recent"></div><hr><button onclick="openPanelMode('settings')"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none"><path d="M2 5H18M2 10H18M2 15H18"/><g fill="white"><circle cx="7" cy="5" r="2"/><circle cx="13" cy="10" r="2"/><circle cx="7" cy="15" r="2"/></g></svg>设置</button></aside>
 <main><div id="bar"></div><div id="knowledge" hidden></div><div id="body"></div></main><div id="note"></div>
 <script>
 let D,T=1,tm
@@ -287,6 +287,7 @@ async function api(a,q={}){
 }
 async function update(a,q){try{D=await api(a,q);show(T);note(D.msg)}catch(err){note(err.message)}}
 const localOrigin='http://127.0.0.1:38761'
+let section='chat'
 let knowledgeReady=false,mode='knowledge',timer
 const root=$('body')
 function renderKnowledge(){
@@ -296,6 +297,7 @@ function renderKnowledge(){
  if(area.hidden)return
  root.className=''
  if(!$('engine'))connectEngine()
+ else if(knowledgeReady)notifyView()
 }
 function connectEngine(){
  clearTimeout(timer)
@@ -309,14 +311,29 @@ function connectEngine(){
 }
 addEventListener('message',ev=>{
  const frame=$('engine')
- if(ev.origin!==localOrigin||!frame||ev.source!==frame.contentWindow||ev.data!=='park:ready')return
+ if(ev.origin!==localOrigin||!frame||ev.source!==frame.contentWindow)return
+ if(ev.data?.type==='park:jump'){
+  if(T===0&&mode==='knowledge'&&D.items.some(x=>x[0]===ev.data.id))jumpRisk(ev.data.id)
+  else note('项目条件已变化，请重新核对')
+  return
+ }
+ if(ev.data==='park:back'){section='chat';show(0);return}
+ if(ev.data!=='park:ready')return
  knowledgeReady=true
  clearTimeout(timer)
  $('status').hidden=true
- frame.hidden=false
+ frame.hidden=false;notifyView()
 })
-function switchMode(i){mode=i?'sample':'knowledge';show(0)}
+function switchMode(i){section='chat';mode=i?'sample':'knowledge';show(0)}
+function notifyView(){
+ $('engine').contentWindow.postMessage({type:'park:view',view:section,ids:D.items.map(x=>x[0])},localOrigin)
+}
+function openPanelMode(value){section=value;mode='knowledge';show(0)}
 function knowledgeNav(){
+ if(section==='settings'){
+  $('bar').innerHTML='<b>设置</b><button onclick="openPanelMode(\'chat\')">返回问答</button>'
+  return
+ }
  $('bar').innerHTML='<button title="切换侧栏" onclick="document.body.classList.toggle(\'compact\')">'+icon(9)+'</button><b>知识问答</b>'+buttons(['规范与标准','模拟案例'],mode==='sample'?1:0,'switchMode')+(mode==='sample'?'<button class="sp" onclick="thread={turns:[]};show(0)">新对话</button>':'<button class="sp" onclick="connectEngine()">重新连接</button>')
 }
 
@@ -348,7 +365,7 @@ function saveTalk(){
  sidebar()
 }
 function sidebar(){
- $('nav').innerHTML=titles.map((s,j)=>'<button class="'+(T===j?'on':'')+'" onclick="show('+j+')">'+icon(j)+s+'<small>'+(j===2?db.pending.length:j===1?D.items.length:'')+'</small></button>').join('')
+ $('nav').innerHTML=titles.map((s,j)=>'<button class="'+(T===j?'on':'')+'" onclick="section=\'chat\';show('+j+')">'+icon(j)+s+'<small>'+(j===2?db.pending.length:j===1?D.items.length:'')+'</small></button>').join('')
  $('recent').innerHTML=chats.map((c,k)=>'<button class="'+(thread===c&&T===0?'on':'')+'" onclick="thread=chats['+k+'];switchMode(1)">'+e(c.turns[0].q)+'</button>').join('')||'<small style="padding:12px">暂无对话</small>'
 }
 function show(i){
