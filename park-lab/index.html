@@ -1,7 +1,70 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>产业园 · 工程知识验证台</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#19334a;font:14px/1.7 "Microsoft YaHei",sans-serif}header{background:#102d44;color:#fff;padding:17px 5%;display:flex;align-items:center;gap:18px}header b{font-size:19px;letter-spacing:1px}header span{margin-left:auto;color:#bbd2e3}.mark{width:25px;height:30px;background:linear-gradient(140deg,#a0fbe7,#18b8ab);clip-path:polygon(0 24%,45% 0,45% 73%,60% 65%,60% 8%,100% 28%,100% 76%,50% 100%,0 77%)}main{max-width:1340px;margin:auto;padding:24px 4%}nav,form,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav{border-bottom:1px solid #d7e1e7;margin-bottom:24px}button,select,input,a{font:inherit;border:1px solid #d4e0e5;border-radius:7px;background:white;color:inherit;padding:9px 15px}button,a{cursor:pointer;text-decoration:none}button:hover,a:hover{border-color:#0b9283}nav button{background:none;border:none;font-size:16px;padding:8px 20px 15px;border-radius:0}nav .on{box-shadow:inset 0 -3px #008678;color:#007569;font-weight:bold}section{background:white;border:1px solid #dfe6ec;border-radius:13px;padding:22px;margin-bottom:16px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:23px}h2{font-size:17px}h3{font-size:16px}small,.muted{color:#63798b;font-size:13px}.primary{background:#00796d;color:white;border-color:#00796d}.top{background:linear-gradient(115deg,#11364c,#0c595c);color:white;border:0;padding:26px}.top .muted{color:#c1dfdf}.top form{margin:16px 0 12px}.top input[type=text]{flex:1;min-width:340px;padding:13px;color:#153144;font-size:16px}.top .primary{background:#83ebcd;color:#103837;font-weight:bold;padding:14px 26px}.top button:not(.primary){background:#ffffff0d;color:#e0f7f5;border:1px solid #ffffff44;font-size:13px;padding:5px 12px}.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}.item{padding:15px 0;border-bottom:1px solid #e4eaef;overflow-wrap:anywhere}.item:last-child{border:none}.pill{background:#e1f5ef;color:#126c60;font-size:12px;border-radius:5px;padding:4px 8px;display:inline-block;margin:0 5px 6px 0}.warn{background:#fff1da;color:#9a510d}.tip{padding:12px 16px;border-radius:8px;margin-bottom:12px}.item a{color:#00796d;border:0;padding:0 10px 0 0;font-size:13px}.item p{margin:4px 0 9px}.line{height:1px;background:#dde8ed;margin:14px 0}label{cursor:pointer}input[type=checkbox]{accent-color:#00796d}.stage{background:#ecf5fd;color:#275fa3}#note{position:fixed;left:50%;transform:translateX(-50%);bottom:30px;background:#122f42;color:white;padding:12px 23px;border-radius:8px}#note:empty{display:none}.sp{margin-left:auto}summary{cursor:pointer}pre{white-space:pre-wrap;font:inherit}@media(max-width:800px){.grid{display:block}header span{display:none}}
-.step{margin:12px 0;padding:12px;background:#f1f7f8;border-radius:8px}.step input[type=text]{flex:1;min-width:210px}details[open]>summary{color:#00796d;margin-bottom:12px}#body form{margin-top:10px}</style><header><i class="mark"></i><b>产业园 · 工程知识验证台</b><span>GitHub Pages　 /　模拟验证</span></header>
-<main><p class="muted">公开演示 · 仅使用模拟数据。记录仅保存在当前浏览器，请勿录入真实项目资料或密钥。</p><nav id="nav"></nav><div id="body"></div></main><div id="note"></div>
+.step{margin:12px 0;padding:12px;background:#f1f7f8;border-radius:8px}.step input[type=text]{flex:1;min-width:210px}details[open]>summary{color:#00796d;margin-bottom:12px}#body form{margin-top:10px}body{background:#fff;color:#202124;font:14px/1.7 "Microsoft YaHei",sans-serif;--line:#ebebeb;--soft:#f7f7f7;--ink:#191a1b;--dim:#717377}
+button,input,select,a{border-color:#e2e2e2;border-radius:7px;padding:8px 12px;color:inherit}
+button:hover,a:hover{background:#f2f2f2;border-color:#ccc}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #777}
+.primary,.primary:hover{background:#202123;color:white;border-color:#202123}
+small,.muted{color:#74767a}h1{font-size:21px;font-weight:600}h2{font-weight:600;font-size:16px}
+section{border:0;border-radius:0;padding:0;margin:0 0 26px}
+aside{position:fixed;inset:0 auto 0 0;background:#f8f8f8;width:226px;border-right:1px solid #eee;display:flex;flex-direction:column;padding:24px 15px 15px;overflow:auto;z-index:4}
+.logo{display:flex;align-items:center;gap:11px;font-size:16px;padding:0 9px 27px;letter-spacing:.5px}
+svg{vertical-align:middle;flex:none}
+aside nav{display:block;border:0;margin:0}
+aside button,aside a{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:6px;font-size:14px}
+aside .on,aside nav .on{background:#eaeaea;color:#111;box-shadow:none;font-weight:600}
+aside nav small{margin-left:auto;font:12px monospace}
+aside hr{border:0;border-top:1px solid #e6e6e6;margin:17px 5px}
+.cap{letter-spacing:1.2px;color:#797b7e;font-size:12px;margin:0 11px 8px}
+#recent button{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#555;font-size:13px}
+#recent{min-height:44px;overflow:auto;flex:1}
+main{max-width:none;padding:0;margin:0 0 0 226px}
+#bar{height:68px;display:flex;align-items:center;padding:0 32px;gap:14px;border-bottom:1px solid var(--line)}
+#bar button,.flat{background:transparent;border:0;padding:5px 8px}
+#bar button:hover,.flat:hover{background:var(--soft)}
+#bar small{margin-left:auto}
+#body{padding:32px 4%;max-width:1440px;margin:auto}
+#body.chat{padding:0;display:flex;height:calc(100dvh - 68px);max-width:none}
+#center{flex:1;min-width:0;display:flex;flex-direction:column}
+#turns{overflow:auto;flex:1;scrollbar-width:thin}
+.inner{max-width:834px;margin:auto;width:100%;padding:0 32px}
+.empty #turns{display:none}
+.empty #center{overflow:auto}
+.empty .inner{margin:auto auto; padding:42px 34px}
+.hero{text-align:center;margin:0 0 30px}
+.hero h1{font-size:27px;font-weight:500;letter-spacing:-.8px;margin:15px 0 2px}
+.compose{border:1px solid #dcdcdc;border-radius:14px;padding:15px 15px 11px;box-shadow:0 3px 12px #11100008;background:white}
+.compose:focus-within{border-color:#aaa}
+textarea{border:none;resize:none;width:100%;font:15px/1.7 inherit;font-family:inherit;font-size:15px;line-height:1.7;padding:2px 4px;color:inherit}
+textarea:focus-visible{outline:none}
+.compose button{font-size:13px;padding:7px 11px}
+.compose .primary{margin-left:auto;border-radius:9px;padding:8px}
+.templates{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.templates button{background:#f7f7f7;text-align:left;padding:18px;border:none;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%);position:relative;min-height:159px;display:flex;flex-direction:column;align-items:start;gap:10px}
+.templates button:after{content:"";position:absolute;right:0;top:0;width:20px;height:20px;background:#e7e7e7;border-bottom-left-radius:5px}
+.templates button:hover{background:#eee}
+.templates b{font-weight:500;font-size:15px;margin-top:auto}
+.templates small{font:11px monospace;letter-spacing:1px}
+.templates svg{color:#56595b}
+.turn{margin:29px 0 38px;line-height:1.9;overflow-wrap:anywhere;font-size:15px}
+.mine{background:#f4f4f4;border-radius:14px;padding:10px 16px;max-width:85%;width:fit-content;white-space:pre-wrap;margin:0 0 23px auto}
+.turn button,.chips button{font-size:13px;padding:6px 10px}
+.turn .link{display:block;text-align:left;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:11px 0}
+.link:hover{background:#fafafa}
+#explain{width:min(38%,420px);overflow:auto;border-left:1px solid var(--line);padding:24px;background:#fcfcfc;overflow-wrap:anywhere}
+#explain h3{margin-top:25px}
+.tabs{display:flex;gap:18px;border-bottom:1px solid #e8e8e8;margin:16px 0 20px}
+.tabs button{background:none;border:0;border-radius:0;padding:9px 0;color:#777;font-size:13px}
+.tabs .active{box-shadow:inset 0 -2px #171717;color:#171717;font-weight:600}
+#note{z-index:10;background:#222}
+.grid{display:block}.item{border-color:var(--line)}
+.pill,.stage,.warn{background:#f1f2f3;color:#505256}.warn{background:#f5eee4;color:#755630}
+.step{background:#f7f7f7}input[type=checkbox]{accent-color:#222}
+.compact aside{display:none}.compact main{margin:0}
+@media(max-width:1050px){#explain{position:absolute;right:0;width:min(410px,95vw);top:68px;bottom:0;box-shadow:-10px 0 20px #1111}}
+@media(max-width:760px){aside{box-shadow:5px 0 20px #0001}main{margin:0}#bar{padding:0 12px;gap:6px}#bar small{display:none}.templates{grid-template-columns:1fr}.templates button{min-height:auto;flex-direction:row;align-items:center}.templates b{margin:0}.templates small{display:none}.inner,.empty .inner{padding:15px}.hero h1{font-size:22px}.row{gap:6px}select,input{max-width:100%}}
+</style>
+<aside><div class="logo" id="brand"></div><nav id="nav"></nav><hr><div class="cap">最近对话</div><div id="recent"></div><hr><small style="padding:8px">仅限模拟数据<br>请勿输入项目资料或密钥</small></aside>
+<main><div id="bar"></div><div id="body"></div></main><div id="note"></div>
 <script>
 let D,T=1,tm
 const base=[["SIM01", "演示园区甲", "施工", "施工图设计、施工", "幕墙、景观", "幕墙与景观收口", "铺装完成面遮挡幕墙排水口", "对照铺装标高、幕墙底框和排水路径，封闭前核对样板。", "重大", "模拟·接口 01", "排水孔、铺装、标高", "复核后调整铺装边界", "", "模拟"], ["SIM02", "演示园区乙", "施工", "专项深化、施工", "幕墙、景观", "幕墙与景观收口", "交界处密封施工空间不足", "检查铺装边缘和底部收边之间的施工空间及工序，留存节点照片。", "一般", "模拟·接口 02", "密封胶、缝宽、打胶", "先做交界样板", "", "模拟"], ["SIM03", "演示园区丙", "施工", "专项深化、施工", "幕墙、景观", "幕墙与景观收口", "种植池与幕墙交界防水断开", "核对种植池侧壁、泛水和幕墙底部的防水衔接。", "重大", "模拟·接口 03", "种植池、防水、泛水", "复核防水连续性", "", "模拟"], ["SIM04", "演示园区甲", "施工", "专项深化", "幕墙、飞檐", "幕墙飞檐", "锚件和焊接钢板意外外露", "对照完成面及设计意图，在深化定稿前复核收边详图。", "重大", "访谈改编·模拟", "飞檐、钢板、锚件", "复核可见范围", "", "模拟"], ["SIM05", "演示园区乙", "施工", "施工图设计、施工", "幕墙", "幕墙预埋件", "预埋件定位与结构图不一致", "对照建筑、结构和幕墙图核对预埋件轴线及标高。", "重大", "模拟·幕墙 05", "预埋件、偏位、定位", "补齐定位复核记录", "", "模拟"], ["SIM06", "演示园区丙", "交付复盘", "施工、交付复盘", "景观", "景观铺装", "道路铺装局部积水", "核对场地排水方向和雨水口位置，记录现场观察。", "一般", "模拟·景观 06", "积水、找坡", "复核排水路径", "", "模拟"], ["SIM07", "演示园区丁", "施工", "施工图设计", "建筑", "屋面", "屋面检修通道与设备冲突", "对照设备清单检查检修路线。", "一般", "模拟·建筑 07", "设备、检修", "调整布置", "", "模拟"], ["PLAN01", "演示园区甲", "方案与报规", "策划与概念", "建筑", "总图", "分期边界未表达，消防救援场地与后期建设冲突", "叠合分期总图与救援场地，核查各期独立使用条件。", "重大", "模拟·总图 A", "消防救援、分期", "补充分期图", "", "模拟"], ["PLAN02", "演示园区乙", "专项深化", "方案与报规", "建筑、幕墙", "建筑高度", "限高复核只看主体，遗漏幕墙顶部标高", "将幕墙完成面与规划条件及适用高度口径逐项对照。", "重大", "模拟·立面 B", "限高、标高", "补充剖面对照", "", "模拟"], ["PLAN03", "演示园区丙", "施工实施", "方案与报规", "建筑", "总图", "退距复核遗漏突出构件", "对照用地红线和总图核对突出构件，记录计算依据。", "重大", "模拟·总图 C", "退距、红线", "补画控制线", "", "模拟"], ["PLAN04", "演示园区甲", "施工实施", "招采与样板", "幕墙", "幕墙样板", "样板未展示转角收边，批量安装后出现色差", "在材料封样前比对转角、分格及相邻批次。", "一般", "模拟·样板 D", "转角、色差", "增加转角实样", "", "模拟"]]
@@ -14,7 +77,7 @@ function caseInfo(x,active){
 }
 function jumpRisk(id){
  
- show(1)
+ tab=0;show(1)
  const panel=$('risk-'+id)
  if(panel){panel.open=true;panel.scrollIntoView({block:'center'})}
 }
@@ -218,19 +281,119 @@ async function api(a,q={}){
  return view(msg,newRisk)
 }
 async function update(a,q){try{D=await api(a,q);show(T);note(D.msg)}catch(err){note(err.message)}}
-function lookup(){
- const q=$('search').value.replaceAll('木墙','幕墙').trim()
- const words=['飞檐','锚件','钢板','收口','预埋件','排水口','密封','种植池','积水','限高','退距','色差','检修','消防','建筑高度'].filter(t=>q.includes(t))
- const hits=[...db.cases,...base].filter(x=>(words.length?words:[q]).some(t=>x.slice(4,12).join(' ').includes(t)))
- $('hits').innerHTML=hits.map(x=>caseInfo(x,D.items.some(y=>y[0]===x[0]))).join('')||'没有匹配的模拟案例。'
+const paths=[
+ 'M3 4h18v13H9l-6 4z M7 9h10M7 13h6',
+ 'M4 3h16v18H4z M8 8l1 1 2-3M13 8h4M8 15l1 1 2-3M13 15h4',
+ 'M3 8h18v13H3zM2 3h20v5H2zM9 12h6',
+ 'M3 4h8v16H3zM14 4l4-1 4 16-4 1zM6 8h2',
+ 'M4 5h16M4 12h16M4 19h16',
+ 'M12 4v16M4 12h16',
+ 'M12 20V4m-7 7 7-7 7 7',
+ 'M4 20 20 4M6 4h14v14',
+ 'M4 4l16 16M20 4 4 20',
+ 'M3 3h18v18H3zM9 3v18',
+ 'M4 20V4h16v16zM8 16v-4M12 16V8M16 16v-6'
+]
+function icon(n,size=17){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[n]+'"/></svg>'}
+function mark(size){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 40 40" fill="currentColor">'+[0,8,16].map(y=>'<path transform="translate(0 '+y+')" d="M2 11 20 1 38 11 32 14 20 7 8 14Z M2 13 8 16V21L2 18ZM38 13 32 16V21L38 18Z"/>').join('')+'</svg>'}
+const titles=['知识问答','阶段核查','案例回流','案例库']
+const buttons=(list,active,fn)=>'<div class="tabs">'+list.map((s,j)=>'<button class="'+(active===j?'active':'')+'" onclick="'+fn+'('+j+')">'+s+'</button>').join('')+'</div>'
+const storeKey='park-lab-talk-v2'
+let chats=[],thread,tab=0
+try{chats=JSON.parse(localStorage.getItem(storeKey))||[]}catch{}
+thread=chats[0]||{turns:[]}
+if(innerWidth<761)document.body.classList.add('compact')
+function saveTalk(){
+ chats=[thread,...chats.filter(c=>c!==thread)].slice(0,15)
+ try{localStorage.setItem(storeKey,JSON.stringify(chats))}catch{note('对话未能保存，请检查浏览器空间')}
+ sidebar()
+}
+function sidebar(){
+ $('nav').innerHTML=titles.map((s,j)=>'<button class="'+(T===j?'on':'')+'" onclick="show('+j+')">'+icon(j)+s+'<small>'+(j===2?db.pending.length:j===1?D.items.length:'')+'</small></button>').join('')
+ $('recent').innerHTML=chats.map((c,k)=>'<button class="'+(thread===c&&T===0?'on':'')+'" onclick="thread=chats['+k+'];show(0)">'+e(c.turns[0].q)+'</button>').join('')||'<small style="padding:12px">暂无对话</small>'
 }
 function show(i){
  T=i
- $('nav').innerHTML=['01　案例检索','02　阶段提醒','03　案例回流 ('+db.pending.length+')'].map((t,j)=>'<button class="'+(i===j?'on':'')+'" onclick="show('+j+')">'+t+'</button>').join('')
- if(i===1)return stage()
- if(i===2){$('body').innerHTML='<section><h1>案例回流</h1><p>在阶段提醒里完成核查、复核、高投确认并提交案例。发布后自动匹配其他项目。</p>'+(db.pending.map(x=>card(x,true)).join('')||'暂无待审核案例')+'</section>';return}
- $('body').innerHTML='<section class="top"><h1>这个节点，以前出过什么问题？</h1>公开版只查模拟案例，未连接内部规范库和 DeepSeek。<form onsubmit="event.preventDefault();lookup()"><input type="text" id="search" value="幕墙飞檐"><button class="primary">检索案例</button></form></section><section id="hits"></section>'
- lookup()
+ if(innerWidth<761)document.body.classList.add('compact')
+ sidebar()
+ $('bar').innerHTML='<button title="切换侧栏" onclick="document.body.classList.toggle(\'compact\')">'+icon(9)+'</button><b>'+titles[i]+'</b><small>公开模拟版　 /　 仅当前浏览器保存</small>'+(i===0?'<button onclick="thread={turns:[]};show(0)">'+icon(5)+' 新对话</button>':'')
+ $('body').className=''
+ if(i===0)return drawChat()
+ if(i===1){
+  stage()
+  const grid=document.querySelector('.grid'),[left,right]=grid.children
+  const log=document.createElement('section')
+  while(right.lastElementChild&&!right.querySelector('.line')?.isSameNode(right.lastElementChild))log.prepend(right.lastElementChild)
+  grid.append(log)
+  grid.insertAdjacentHTML('beforebegin','<div id="tabs"></div>')
+  selectTab(tab)
+  return
+ }
+ if(i===2){$('body').innerHTML='<section><h1>案例审核</h1><p class="muted">完成项目核查并提交案例后，在此审核。发布后自动匹配其他项目。</p>'+(db.pending.map(x=>card(x,true)).join('')||'暂无待审核案例')+'</section><section><h2>发布记录 · '+db.cases.length+'</h2>'+db.cases.map(x=>caseInfo(x,active(x))).join('')+'</section>';return}
+ $('body').innerHTML='<h1>案例库</h1><input id="search" type="search" style="width:100%" placeholder="按部位、问题或项目查找" oninput="libraryView()"><div id="hits"></div>'
+ libraryView()
 }
-D=view();show(1)
+function selectTab(i){
+ tab=i
+ $('tabs').innerHTML=buttons(['核查清单 '+D.items.length,'复核与意见 '+D.flows.length,'提醒记录'],i,'selectTab')
+ document.querySelectorAll('.grid>section').forEach((s,j)=>s.hidden=j!==i)
+}
+const all=()=>[...db.cases,...base]
+const active=x=>D.items.some(y=>y[0]===x[0])
+function libraryView(){
+ const hits=all().filter(x=>x.join(' ').includes($('search').value.trim()))
+ $('hits').innerHTML=hits.map(x=>caseInfo(x,active(x))).join('')||'未找到模拟案例。'
+}
+const presets=['幕墙飞檐锚件外露怎么核查？','幕墙与景观收口有哪些风险？','建筑高度复核容易漏掉什么？']
+const drawings=['M3 26 25 16 44 23 22 33Z M8 24V9L29 1V17M13 22V7M19 20V5M24 17V3M8 9l14 6v18M22 15l21-9v16M29 1l14 5','M1 21 18 13 46 25 28 34Z M1 25l27 13 18-9M18 13V1L3 8v12M3 8l4 2 15-7-4-2M7 10v8M22 3v12M12 26l18-8M20 30l18-8','M3 33h42M9 33V12l15-7 13 6v22M24 5v28M9 17l15-7 13 6M9 22l15-7 13 6M9 27l15-7 13 6M43 4v26M40 7l3-3 3 3M40 27l3 3 3-3']
+function drawChat(){
+ const empty=!thread.turns.length
+ $('body').className='chat'+(empty?' empty':'')
+ const hero='<div class="hero">'+mark(45)+'<h1>想核查哪个工程问题？</h1><span class="muted">从 '+all().length+' 条模拟案例中查找做法、风险与核查依据</span></div>'
+ const cards='<p class="muted" style="margin:38px 0 12px">从常见问题开始</p><div class="templates">'+presets.map((s,i)=>'<button onclick="send(presets['+i+'])"><small>0'+(i+1)+'　'+['专项深化','施工实施','方案与报规'][i]+'</small><svg width="48" height="40" stroke="currentColor" fill="none"><path d="'+drawings[i]+'"/></svg><b>'+['飞檐锚件外露','幕墙与景观收口','建筑高度复核'][i]+'　↗</b></button>').join('')+'</div>'
+ $('body').innerHTML='<div id="center"><div id="turns"><div class="inner">'+thread.turns.map(renderTurn).join('')+'</div></div><div class="inner">'+(empty?hero:'')+'<div class="compose"><textarea id="msg" rows="2" maxlength="300" placeholder="'+(empty?'输入工程问题，例如幕墙收口需要检查什么？':'继续追问，或输入新的问题…')+'"></textarea><div class="row"><button class="flat" onclick="show(3)">'+icon(3)+' 模拟案例库</button><button class="primary" aria-label="发送" onclick="send($(\'msg\').value)">'+icon(6,19)+'</button></div></div>'+(empty?cards:'<p style="text-align:center"><small>案例检索 · 不作规范结论　Enter 发送，Shift + Enter 换行</small></p>')+'</div></div><div id="explain" hidden></div>'
+ $('msg').value=thread.draft||''
+ $('msg').oninput=ev=>thread.draft=ev.target.value
+ $('msg').onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing&&!ev.shiftKey){ev.preventDefault();send(ev.target.value)}}
+ $('turns').scrollTop=$('turns').scrollHeight
+}
+function send(q){
+ q=q.trim().slice(0,300)
+ if(!q)return note('请输入问题')
+ const txt=q.replaceAll('木墙','幕墙'),prev=thread.turns.at(-1)
+ const keys=['飞檐','锚件','钢板','预埋件','排水口','密封','种植池','积水','限高','退距','色差','检修','消防救援','建筑高度','转角','分期','防水','铺装','收口'].filter(k=>txt.includes(k))
+ const type=/怎么解决|怎么处理|整改|当时/.test(txt)?11:/哪个阶段|什么时候|何时/.test(txt)?3:7
+ const follow=!keys.length&&prev&&/^(那|它|这|还有|如何|怎么|当时|什么|第|哪个|何时|需要|具体|继续|核查|原文|依据|在|施工|专项)/.test(txt)&&!/(规范|无障碍|防火|消防|高度|楼梯|电梯)/.test(txt)
+ let hits=follow?turnRows(prev):all().filter(x=>keys.length?keys.every(k=>[x[5],x[6],x[10]].join('').includes(k)):txt.length>=2&&x.slice(4,11).join('').includes(txt))
+ if(follow&&/第[一二三]/.test(txt))hits=hits.slice('一二三'.indexOf(txt.match(/第(.)/)[1])).slice(0,1)
+ const phase=stages.find(s=>txt.includes(s))||(/施工阶段/.test(txt)?stages[5]:null)
+ if(phase)hits=hits.filter(x=>canon(x[2])===phase||x[3].split('、').map(canon).includes(phase))
+ thread.turns.push({q,ids:hits.map(x=>x[0]),type,keys,follow:!!follow,phase})
+ thread.draft='';saveTalk();drawChat();$('msg').focus()
+}
+function turnRows(t){return t.ids.map(id=>all().find(x=>x[0]===id)).filter(Boolean)}
+function renderTurn(t,i){
+ const rows=turnRows(t)
+ const answer=rows.length?rows.map((x,j)=>'<button class="link" onclick="detail('+i+',1,'+j+')"><b>'+e(x[6])+'　↗</b><br>'+e(t.type===3?'建议提醒阶段 · '+x[3]:x[t.type]||'暂无处理记录')+'</button>').join(''):'没有找到对应的模拟案例。可补充具体部位，或在本机版核对规范原文。'
+ const suggestions=['当时怎么处理？','哪个阶段提醒？','怎么核查？'].filter((s,k)=>[11,3,7][k]!==t.type)
+ return '<article class="turn"><div class="mine">'+e(t.q)+'</div>'+mark(20)+'　<b>'+({3:'建议核查时点',7:'核查建议',11:'历史处理'}[t.type])+'</b>　<button class="flat" onclick="detail('+i+',0,0)">查看检索过程 ↗</button><p>'+answer+'</p>'+(rows.length&&i===thread.turns.length-1?'<div class="row chips">'+suggestions.map(s=>'<button onclick="send(\''+s+'\')">'+s+'</button>').join('')+'</div>':'')+'</article>'
+}
+let selected=0,pick=0
+function changeDetail(j){detail(selected,j,pick)}
+function detail(i,j,k){
+ selected=i;pick=k
+ const t=thread.turns[i],rows=turnRows(t),x=rows[k],panel=$('explain')
+ panel.hidden=false
+ let html='<div class="row"><b>回答详情</b><button class="sp flat" aria-label="关闭详情" onclick="$(\'explain\').hidden=true">'+icon(8)+'</button></div>'+buttons(x?['检索过程','案例原文','核查与意见']:['检索过程'],j,'changeDetail')
+ if(!j)html+='<h3>01　识别问题</h3>'+e(t.q)+'<h3>02　匹配范围</h3>'+e(t.follow?'沿用上轮命中的案例':t.keys.join('、')||'原句匹配')+'<br>'+e(t.phase||'全部阶段')+'<h3>03　返回结果</h3>'+rows.length+' 条模拟案例。未调用大模型或检索规范。'+rows.map((r,n)=>'<p><button onclick="detail('+i+',1,'+n+')">'+e(r[5])+' · '+e(r[0])+'</button></p>').join('')
+ else if(x){
+  html+='<small>'+e(x[0]+'　/　'+x[1])+'</small><h3>'+e(x[6])+'</h3>'
+  if(j===1)html+='来源　'+e(x[9])+'<p>发现阶段　'+e(canon(x[2]))+'</p><h3>原处理记录</h3>'+e(x[11]||'未记录')+'<h3>建议核查</h3>'+e(x[7])
+  else html+='<p>'+e(D.p)+' · '+e(D.stage)+'</p>提醒阶段　'+e(x[3])+'<br>适用条件　'+e(x[4])+'<p>'+e(x[7])+'</p>'+(recordFor(x[0])?trail(recordFor(x[0])):'本阶段暂无复核意见。')+(active(x)?'<p><button class="primary" onclick="jumpRisk(\''+e(x[0])+'\')">去项目核查</button></p>':'<p>当前项目阶段或构造不匹配。</p>')
+ }
+ panel.innerHTML=html
+}
+$('brand').innerHTML=mark(28)+' 产业园标准'
+D=view();show(0)
+
 </script></html>
