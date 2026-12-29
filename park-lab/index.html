@@ -1,0 +1,236 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>产业园 · 工程知识验证台</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#19334a;font:14px/1.7 "Microsoft YaHei",sans-serif}header{background:#102d44;color:#fff;padding:17px 5%;display:flex;align-items:center;gap:18px}header b{font-size:19px;letter-spacing:1px}header span{margin-left:auto;color:#bbd2e3}.mark{width:25px;height:30px;background:linear-gradient(140deg,#a0fbe7,#18b8ab);clip-path:polygon(0 24%,45% 0,45% 73%,60% 65%,60% 8%,100% 28%,100% 76%,50% 100%,0 77%)}main{max-width:1340px;margin:auto;padding:24px 4%}nav,form,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav{border-bottom:1px solid #d7e1e7;margin-bottom:24px}button,select,input,a{font:inherit;border:1px solid #d4e0e5;border-radius:7px;background:white;color:inherit;padding:9px 15px}button,a{cursor:pointer;text-decoration:none}button:hover,a:hover{border-color:#0b9283}nav button{background:none;border:none;font-size:16px;padding:8px 20px 15px;border-radius:0}nav .on{box-shadow:inset 0 -3px #008678;color:#007569;font-weight:bold}section{background:white;border:1px solid #dfe6ec;border-radius:13px;padding:22px;margin-bottom:16px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:23px}h2{font-size:17px}h3{font-size:16px}small,.muted{color:#63798b;font-size:13px}.primary{background:#00796d;color:white;border-color:#00796d}.top{background:linear-gradient(115deg,#11364c,#0c595c);color:white;border:0;padding:26px}.top .muted{color:#c1dfdf}.top form{margin:16px 0 12px}.top input[type=text]{flex:1;min-width:340px;padding:13px;color:#153144;font-size:16px}.top .primary{background:#83ebcd;color:#103837;font-weight:bold;padding:14px 26px}.top button:not(.primary){background:#ffffff0d;color:#e0f7f5;border:1px solid #ffffff44;font-size:13px;padding:5px 12px}.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}.item{padding:15px 0;border-bottom:1px solid #e4eaef;overflow-wrap:anywhere}.item:last-child{border:none}.pill{background:#e1f5ef;color:#126c60;font-size:12px;border-radius:5px;padding:4px 8px;display:inline-block;margin:0 5px 6px 0}.warn{background:#fff1da;color:#9a510d}.tip{padding:12px 16px;border-radius:8px;margin-bottom:12px}.item a{color:#00796d;border:0;padding:0 10px 0 0;font-size:13px}.item p{margin:4px 0 9px}.line{height:1px;background:#dde8ed;margin:14px 0}label{cursor:pointer}input[type=checkbox]{accent-color:#00796d}.stage{background:#ecf5fd;color:#275fa3}#note{position:fixed;left:50%;transform:translateX(-50%);bottom:30px;background:#122f42;color:white;padding:12px 23px;border-radius:8px}#note:empty{display:none}.sp{margin-left:auto}summary{cursor:pointer}pre{white-space:pre-wrap;font:inherit}@media(max-width:800px){.grid{display:block}header span{display:none}}
+.step{margin:12px 0;padding:12px;background:#f1f7f8;border-radius:8px}.step input[type=text]{flex:1;min-width:210px}details[open]>summary{color:#00796d;margin-bottom:12px}#body form{margin-top:10px}</style><header><i class="mark"></i><b>产业园 · 工程知识验证台</b><span>GitHub Pages　 /　模拟验证</span></header>
+<main><p class="muted">公开演示 · 仅使用模拟数据。记录仅保存在当前浏览器，请勿录入真实项目资料或密钥。</p><nav id="nav"></nav><div id="body"></div></main><div id="note"></div>
+<script>
+let D,T=1,tm
+const base=[["SIM01", "演示园区甲", "施工", "施工图设计、施工", "幕墙、景观", "幕墙与景观收口", "铺装完成面遮挡幕墙排水口", "对照铺装标高、幕墙底框和排水路径，封闭前核对样板。", "重大", "模拟·接口 01", "排水孔、铺装、标高", "复核后调整铺装边界", "", "模拟"], ["SIM02", "演示园区乙", "施工", "专项深化、施工", "幕墙、景观", "幕墙与景观收口", "交界处密封施工空间不足", "检查铺装边缘和底部收边之间的施工空间及工序，留存节点照片。", "一般", "模拟·接口 02", "密封胶、缝宽、打胶", "先做交界样板", "", "模拟"], ["SIM03", "演示园区丙", "施工", "专项深化、施工", "幕墙、景观", "幕墙与景观收口", "种植池与幕墙交界防水断开", "核对种植池侧壁、泛水和幕墙底部的防水衔接。", "重大", "模拟·接口 03", "种植池、防水、泛水", "复核防水连续性", "", "模拟"], ["SIM04", "演示园区甲", "施工", "专项深化", "幕墙、飞檐", "幕墙飞檐", "锚件和焊接钢板意外外露", "对照完成面及设计意图，在深化定稿前复核收边详图。", "重大", "访谈改编·模拟", "飞檐、钢板、锚件", "复核可见范围", "", "模拟"], ["SIM05", "演示园区乙", "施工", "施工图设计、施工", "幕墙", "幕墙预埋件", "预埋件定位与结构图不一致", "对照建筑、结构和幕墙图核对预埋件轴线及标高。", "重大", "模拟·幕墙 05", "预埋件、偏位、定位", "补齐定位复核记录", "", "模拟"], ["SIM06", "演示园区丙", "交付复盘", "施工、交付复盘", "景观", "景观铺装", "道路铺装局部积水", "核对场地排水方向和雨水口位置，记录现场观察。", "一般", "模拟·景观 06", "积水、找坡", "复核排水路径", "", "模拟"], ["SIM07", "演示园区丁", "施工", "施工图设计", "建筑", "屋面", "屋面检修通道与设备冲突", "对照设备清单检查检修路线。", "一般", "模拟·建筑 07", "设备、检修", "调整布置", "", "模拟"], ["PLAN01", "演示园区甲", "方案与报规", "策划与概念", "建筑", "总图", "分期边界未表达，消防救援场地与后期建设冲突", "叠合分期总图与救援场地，核查各期独立使用条件。", "重大", "模拟·总图 A", "消防救援、分期", "补充分期图", "", "模拟"], ["PLAN02", "演示园区乙", "专项深化", "方案与报规", "建筑、幕墙", "建筑高度", "限高复核只看主体，遗漏幕墙顶部标高", "将幕墙完成面与规划条件及适用高度口径逐项对照。", "重大", "模拟·立面 B", "限高、标高", "补充剖面对照", "", "模拟"], ["PLAN03", "演示园区丙", "施工实施", "方案与报规", "建筑", "总图", "退距复核遗漏突出构件", "对照用地红线和总图核对突出构件，记录计算依据。", "重大", "模拟·总图 C", "退距、红线", "补画控制线", "", "模拟"], ["PLAN04", "演示园区甲", "施工实施", "招采与样板", "幕墙", "幕墙样板", "样板未展示转角收边，批量安装后出现色差", "在材料封样前比对转角、分格及相邻批次。", "一般", "模拟·样板 D", "转角、色差", "增加转角实样", "", "模拟"]]
+const $=k=>document.getElementById(k),e=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;"),tag=(v,k='')=>'<span class="pill '+k+'">'+e(v)+'</span>'
+function note(m){$('note').textContent=m;clearTimeout(tm);tm=setTimeout(()=>$('note').textContent='',4800)}
+function caseInfo(x,active){
+ return '<details class="item"><summary style="cursor:pointer">'+tag(x[0]+' · '+x[13])+tag(x[8])+e(x[6])+'　'+tag(active?'本阶段适用':'不在当前核查清单')+'</summary>'+
+ '<p>原项目　'+e(x[1])+'　·　'+e(x[5])+'　·　'+e(x[9])+'</p><p>当时处理　'+e(x[11]||'暂无记录')+'</p><p>本次核查　'+e(x[7])+'</p><small>发现于 '+e(x[2])+'　建议提醒于 '+e(x[3])+'　所需条件 '+e(x[4])+'</small>'+
+ (active&&x[13]==='模拟'?'<p><button data-risk="'+e(x[0])+'" onclick="jumpRisk(this.dataset.risk)">去项目核查</button></p>':'')+'</details>'
+}
+function jumpRisk(id){
+ 
+ show(1)
+ const panel=$('risk-'+id)
+ if(panel){panel.open=true;panel.scrollIntoView({block:'center'})}
+}
+function riskPanel(x){
+ const i=recordFor(x[0])
+ const notes=D.notes?.[x[0]]||[]
+ const log=notes.map(n=>'<p>'+tag(n.result)+e(n.note)+'　<small>'+e(n.stamp)+' UTC</small></p>').join('')
+ return card(x)+(i?tag(i.state):'')+'<details id="risk-'+e(x[0])+'"><summary style="cursor:pointer">查看原案例与本次核查 · '+notes.length+' 条记录</summary>'+
+ (x[0].startsWith('NEW-')?'<p>本项目新发现</p>':'<p>历史项目　'+e(x[1])+'<br>原处理　'+e(x[11]||'未记录')+'</p>')+log+
+ (i?trail(i):'')+
+ (x[13]==='模拟'&&(!i||i.state==='退回整改')?'<form data-id="'+e(x[0])+'" onsubmit="saveRisk(event)"><select required name="result"><option value="">选择核查结果</option><option>存在问题</option><option>未发现问题</option><option>需补充资料</option></select>'+
+ '<input name="note" type="text" maxlength="800" required placeholder="问题现象、图号或核查依据"><button>保存核查记录</button><br><small>模拟项目记录，不代替专业复核或业主签认。</small></form>':'')+(x[13]==='模拟'?workflow(x,notes[0]):'')+'</details>'
+}
+async function saveRisk(ev){
+ ev.preventDefault()
+ const form=ev.target,id=form.dataset.id,button=form.querySelector('button')
+ button.disabled=true
+ try{
+  const result=await api('riskNote',{id,stage:D.stage,features:D.features,...Object.fromEntries(new FormData(form))})
+  if(result.p===D.p&&T===1){D=result;jumpRisk(id)}
+  note(result.msg)
+ }catch(err){note(err.message)}finally{button.disabled=false}
+}
+function card(x,review=false){
+return '<div class="item">'+tag(x[13]+' · '+x[0],x[13]=='模拟'?'warn':'')+tag(x[8],x[8]=='重大'?'warn':'')+tag(x[5],'stage')+'<h3>'+e(x[6])+'</h3><p>'+e(x[7])+'</p><small>发现于 '+e(x[2])+'　 /　 提醒于 '+e(x[3])+'<br>适用条件　'+e(x[5].includes('幕墙与景观收口')?'幕墙、景观、幕墙与景观交界':x[4])+'　 ·　 '+e(x[9])+'</small>'+(review?'<p>来源项目　'+e(x[1])+' · 别名　'+e(x[10])+'<br>实际处理　'+e(x[11])+'</p>'+(x[0].startsWith('FLOW-')?'<form data-id="'+e(x[0])+'" onsubmit="auditCase(event)"><b>模拟 · 案例审核人</b><input name="text" required maxlength="800" placeholder="审核意见或退回原因"><button value="publish" class="primary">审核发布</button><button value="reject">退回案例</button></form>':'<button class="primary" onclick="update(\'publish\',{id:\''+e(x[0])+'\'})">审核发布</button> <button onclick="update(\'reject\',{id:\''+e(x[0])+'\'})">退回</button>'):'')+'</div>'}
+function opts(arr,v){return arr.map(s=>'<option '+(v==s?'selected':'')+'>'+e(s)+'</option>').join('')}
+function stage(){
+ $('body').innerHTML='<section><div class="row"><h1>切换阶段，查看自动提醒</h1></div><small>浏览器模拟 · 高投建项 → 设计院核查 → 专业复核 → 高投确认 → 案例审核</small>'+projectTools()+'<p class="muted">项目阶段或条件改变时自动重算。只有确认幕墙与景观存在交界时，才推荐收口风险。</p><div class="row"><select onchange="update(\'state\',{p:this.value})">'+opts(D.names,D.p)+'</select><select id="phase" onchange="changeStage()">'+opts(D.stages,D.stage)+'</select>'+D.tags.map(t=>'<label><input type="checkbox" name="features" onchange="changeStage()" value="'+t+'" '+(D.features.includes(t)?'checked':'')+'>'+t+'</label>').join('')+'</div></section><div class="grid"><section><h2>'+e(D.stage)+' · 建议核查 '+D.items.length+' 项</h2>'+findingForm()+(grouped()||'暂无匹配案例，不能据此认定没有风险。')+'</section><section>'+queue()+'<h2>阶段提醒记录</h2>'+ (D.events.map(x=>'<div class="item"><b>'+e(x.why)+'</b>　<small>'+e(x.time)+'</small><p>'+tag('新增 '+x.new.length)+' '+e(x.new.join('、'))+'</p><p>'+tag('移出 '+x.gone.length,'stage')+e(x.gone.join('、'))+'</p></div>').join('')||'切换到施工阶段，观察风险变化。')+'</section></div>'
+}
+function changeStage(){update('change',{stage:$('phase').value,features:Array.from(document.querySelectorAll('input[name=features]:checked'),n=>n.value)})}
+function projectTools(){
+ return `<details class="item"><summary>＋ 新建模拟项目 · 高投设计管理部</summary>
+ <form onsubmit="createProject(event)"><input name="name" required maxlength="60" placeholder="项目名称">
+ ${D.tags.map(t=>`<label><input name="parts" type="checkbox" value="${t}" ${t==='建筑'?'checked':''}>${t}</label>`).join('')}
+ <button class="primary">创建并匹配</button></form><small>从策划与概念开始。飞檐需选幕墙，交界需选幕墙与景观。</small></details>`
+}
+function findingForm(){
+ return `<details class="item"><summary>＋ 补充清单外问题 · 设计院</summary>
+ <form onsubmit="addFinding(event)">
+ <input name="part" maxlength="40" required placeholder="具体部位"><select name="level"><option>一般</option><option>重大</option></select>
+ <input type="text" name="problem" required maxlength="500" placeholder="问题现象及图号或现场记录">
+ <span>适用条件</span>${D.features.map(t=>`<label><input type="checkbox" name="chosen" value="${t}">${t}</label>`).join('')}
+ <button>加入本次核查</button></form><small>仅在当前项目和阶段登记，确认并审核发布后才可供其他项目使用。</small></details>`
+}
+async function addFinding(ev){
+ ev.preventDefault()
+ const data=new FormData(ev.target)
+ try{
+  const r=await api('finding',{...Object.fromEntries(data),chosen:data.getAll('chosen'),role:'设计院',features:D.features,stage:D.stage})
+  if(T===1&&D.p===r.p&&D.stage===r.stage){D=r;jumpRisk(r.newRisk)}
+  note(r.msg)
+ }catch(err){note(err.message)}
+}
+function createProject(ev){
+ ev.preventDefault()
+ const data=new FormData(ev.target)
+ update('create',{role:'高投',name:data.get('name'),features:data.getAll('parts')})
+}
+function recordFor(id){
+ return D.flows.find(i=>i.risk===id&&i.stage===D.stage)
+}
+function trail(i){
+ return i.log.map(l=>`<p>${tag(l.role)}<b>${e(l.op)}</b> <small>${e(l.time.replace('T',' '))}</small><br>${e(l.text)}</p>`).join('')
+}
+function workflow(x,latest){
+ const i=recordFor(x[0]),state=i?.state||'待提交'
+ let role='',op='',hint='',extra=''
+ if(['待提交','退回整改'].includes(state)){
+  if(!latest||latest.seq===i?.seq)return '<p class="muted">先保存本次核查。若需整改，请补充修订后的记录。</p>'
+  if(latest.result==='需补充资料')return '<p>待补充资料，暂不能送审。</p>'
+  role='设计院';op='提交复核';hint=latest.result==='存在问题'?'实际整改方案及图号':'未发现问题的依据'
+ }else if(['待专业复核','待高投确认'].includes(state)){
+  const pro=state==='待专业复核'
+  role=pro?'专业负责人':'高投';op=pro?'复核通过':'高投确认';hint='核实依据或退回原因'
+  extra='<label><input name="verified" type="checkbox">已核实整改、依据及适用强制性要求</label><button value="退回整改">退回整改</button>'
+ }else if(['已确认','已退回'].includes(state)&&i.result==='存在问题'){
+  role='高投';op='提交案例';hint='下个项目具体怎么查？'
+  extra=`<label>建议提醒阶段 <select name="remind">${opts(D.stages,i.remind||D.stage)}</select></label><small>沿用原部位、等级与适用条件，提交后到「03 案例回流」审核。</small>`
+ }else return state==='待审核'?'<button onclick="show(2)">到案例回流审核</button>':''
+ return `<form class="step" data-risk="${e(x[0])}" data-role="${role}" onsubmit="step(event)"><b>模拟 · ${role}</b>
+ <input type="text" name="text" maxlength="800" required placeholder="${hint}">${extra}<button class="primary" value="${op}">${op}</button></form>`
+}
+async function step(ev){
+ ev.preventDefault()
+ const f=ev.target,id=f.dataset.risk,version=recordFor(id)?.log.length||0
+ const payload={id,role:f.dataset.role,stage:D.stage,features:D.features,version,seq:D.notes[id]?.[0].seq,
+ ...Object.fromEntries(new FormData(f)),verified:!!f.elements.verified?.checked,op:ev.submitter?.value}
+ try{
+  const data=await api('handoff',payload)
+  if(T===1&&D.p===data.p&&D.stage===data.stage){D=data;jumpRisk(id)}
+  note(data.msg)
+ }catch(err){note(err.message)}
+}
+function auditCase(ev){
+ ev.preventDefault()
+ update(ev.submitter.value,{id:ev.target.dataset.id,version:D.versions[ev.target.dataset.id],role:'案例审核人',text:ev.target.elements.text.value})
+}
+function queue(){
+ return `<h2>项目交接 · 全阶段 ${D.flows.length}</h2><small>模拟角色按步骤接手。切换阶段只预览提醒，不代表批准放行。未结事项需切回原阶段和构造处理。</small>`+
+ (D.flows.map(i=>`<details class="item"><summary>${tag(i.state)}${e(i.stage)} · ${e(i.title)}</summary>${trail(i)}
+ ${D.stage===i.stage&&D.items.some(x=>x[0]===i.risk)?`<button data-id="${e(i.risk)}" onclick="jumpRisk(this.dataset.id)">查看核查</button>`:''}</details>`).join('')||'<p>在左侧展开案例，保存核查并提交复核。</p>')+'<div class="line"></div>'
+}
+function grouped(){
+ const groups=new Map()
+ for(const x of D.items){
+  const group=x[0].startsWith('NEW-')?'本项目新增':x[5].includes('幕墙')?'幕墙及交界':x[5].includes('景观')?'景观':'建筑与规划'
+  if(!groups.has(group))groups.set(group,[])
+  groups.get(group).push(x)
+ }
+ return [...groups].map(([name,items])=>`<div class="line"></div><b>${name} · ${items.length}</b>`+items.map(riskPanel).join('')).join('')
+}
+
+const stages=['策划与概念','方案与报规','初设与施工图','专项深化','招采与样板','施工实施','交付与复盘']
+const tags=['建筑','幕墙','景观','飞檐','幕墙与景观交界']
+const canon=x=>({'方案设计':stages[1],'施工图设计':stages[2],'施工':stages[5],'交付复盘':stages[6]})[x]||x
+const project=(name,features,stage=stages[0])=>({name,features,stage,events:[],flows:[],notes:[],extra:[]})
+let db={projects:[project('演示园区 · 综合样板',tags,stages[3]),project('演示园区 · 纯建筑',['建筑'],stages[3])],p:0,cases:[],pending:[],seq:0}
+const key='park-lab-sim-v1'
+try{db=JSON.parse(localStorage.getItem(key))||db}catch{}
+function match(p){
+ return [...db.cases,...base,...p.extra].filter(x=>x[3].split('、').map(canon).includes(p.stage)&&
+  !(x[0].startsWith('FLOW-')&&x[1]===p.name)&&x[4].split('、').every(t=>p.features.includes(t))&&
+  (!x[5].includes('幕墙与景观收口')||p.features.includes(tags[4]))).sort((a,b)=>Number(b[8]==='重大')-Number(a[8]==='重大'))
+}
+function need(ok,msg){if(!ok)throw Error(msg)}
+function eventLog(p,old,why){
+ const ids=match(p).map(x=>x[0])
+ p.events.unshift({why,time:new Date().toLocaleString(),new:ids.filter(x=>!old.includes(x)),gone:old.filter(x=>!ids.includes(x))})
+}
+function view(msg='',newRisk=null){
+ const p=db.projects[db.p]
+ return {...p,p:p.name,names:db.projects.map(x=>x.name),tags,stages,items:match(p),notes:p.notes[p.stage]||{},pending:db.pending,versions:{},newRisk,msg}
+}
+async function api(a,q={}){
+ let p=db.projects[db.p],newRisk,msg='已保存',old=match(p).map(x=>x[0])
+ const stamp=new Date().toISOString(),id=q.id
+ if(a==='state')db.p=db.projects.findIndex(x=>x.name===q.p)
+ if(a==='create'){
+  const n=q.name.trim(),f=q.features
+  need(n&&!db.projects.some(x=>x.name===n),'请填写不重复的项目名')
+  need(f.length&&(!f.includes(tags[3])||f.includes(tags[1]))&&(!f.includes(tags[4])||[tags[1],tags[2]].every(t=>f.includes(t))),'请检查幕墙、飞檐和交界的依赖条件')
+  db.p=db.projects.push(project(n,f))-1
+  eventLog(db.projects[db.p],[],'新建项目')
+ }
+ if(a==='change'){
+  const why=p.stage===q.stage?'构造调整':p.stage+' → '+q.stage
+  p.stage=q.stage
+  p.features=q.features.filter(t=>!(t===tags[3]&&!q.features.includes(tags[1])||t===tags[4]&&![tags[1],tags[2]].every(k=>q.features.includes(k))))
+  eventLog(p,old,why)
+ }
+ if(a==='finding'||a==='riskNote'){
+  let rid=id,txt=(q.note||q.problem||'').trim()
+  need(txt,'请填写核查依据')
+  if(a==='finding'){
+   need(q.part.trim()&&q.chosen.length,'请填写部位及适用条件')
+   need(!q.part.includes('幕墙与景观收口')||q.chosen.includes(tags[4]),'请指定交界条件')
+   need(!/飞檐/.test(q.part+txt)||[tags[1],tags[3]].every(t=>q.chosen.includes(t)),'请选择幕墙与飞檐')
+   need(!p.extra.some(x=>x[2]===p.stage&&x[5]===q.part&&x[6]===txt),'本阶段已记录')
+   rid=newRisk='NEW-'+(++db.seq)
+   p.extra.push([rid,p.name,p.stage,p.stage,q.chosen.join('、'),q.part,txt,'核查现场记录并提交整改方案',q.level,'本项目新增',q.part,'','','模拟'])
+   eventLog(p,old,'补充问题')
+  }
+  const notes=p.notes[p.stage]??={}
+  ;(notes[rid]??=[]).unshift({seq:++db.seq,result:q.result||'存在问题',note:txt,stamp:stamp.slice(0,19)})
+ }
+ if(a==='handoff'){
+  const x=match(p).find(x=>x[0]===id),i=recordFor(id)||{risk:id,title:x[6],stage:p.stage,log:[]}
+  const txt=q.text.trim()
+  need(txt,'请填写处理意见')
+  if(q.op==='提交复核'){
+   const n=D.notes[id][0]
+   need(n.seq!==i.seq&&n.result!=='需补充资料','请重新核查')
+   Object.assign(i,n,{solution:txt,state:'待专业复核'})
+   if(!p.flows.includes(i))p.flows.unshift(i)
+  }else if(q.op==='退回整改')i.state=q.op
+  else if(q.op==='提交案例'){
+   i.case=i.case||'FLOW-'+(++db.seq)
+   i.state='待审核';i.remind=q.remind
+   db.pending.push([i.case,p.name,p.stage,q.remind,x[4],x[5],i.note,txt,x[8],'来源 '+id,x[10],i.solution,'','模拟'])
+  }else{
+   need(q.verified,'必须核实整改、依据及适用强制性要求')
+   i.state=q.op==='复核通过'?'待高投确认':'已确认'
+  }
+  i.log.push({role:q.role,op:q.op,text:txt,time:stamp})
+  msg=i.state
+ }
+ if(a==='publish'||a==='reject'){
+  need(q.text.trim(),'请填写审核意见')
+  const before=db.projects.map(k=>match(k).map(x=>x[0]))
+  const row=db.pending.splice(db.pending.findIndex(x=>x[0]===id),1)[0]
+  const i=db.projects.find(x=>x.name===row[1]).flows.find(x=>x.case===id)
+  i.state=a==='publish'?'已发布':'已退回'
+  i.log.push({role:q.role,op:i.state,text:q.text,time:stamp})
+  if(a==='publish'){
+   db.cases.unshift(row)
+   db.projects.forEach((k,j)=>{if(match(k).some(x=>x[0]===id))eventLog(k,before[j],'新案例发布')})
+  }
+  msg=i.state
+ }
+ try{localStorage.setItem(key,JSON.stringify(db))}catch{msg='浏览器无法保存，刷新后可能丢失记录'}
+ return view(msg,newRisk)
+}
+async function update(a,q){try{D=await api(a,q);show(T);note(D.msg)}catch(err){note(err.message)}}
+function lookup(){
+ const q=$('search').value.replaceAll('木墙','幕墙').trim()
+ const words=['飞檐','锚件','钢板','收口','预埋件','排水口','密封','种植池','积水','限高','退距','色差','检修','消防','建筑高度'].filter(t=>q.includes(t))
+ const hits=[...db.cases,...base].filter(x=>(words.length?words:[q]).some(t=>x.slice(4,12).join(' ').includes(t)))
+ $('hits').innerHTML=hits.map(x=>caseInfo(x,D.items.some(y=>y[0]===x[0]))).join('')||'没有匹配的模拟案例。'
+}
+function show(i){
+ T=i
+ $('nav').innerHTML=['01　案例检索','02　阶段提醒','03　案例回流 ('+db.pending.length+')'].map((t,j)=>'<button class="'+(i===j?'on':'')+'" onclick="show('+j+')">'+t+'</button>').join('')
+ if(i===1)return stage()
+ if(i===2){$('body').innerHTML='<section><h1>案例回流</h1><p>在阶段提醒里完成核查、复核、高投确认并提交案例。发布后自动匹配其他项目。</p>'+(db.pending.map(x=>card(x,true)).join('')||'暂无待审核案例')+'</section>';return}
+ $('body').innerHTML='<section class="top"><h1>这个节点，以前出过什么问题？</h1>公开版只查模拟案例，未连接内部规范库和 DeepSeek。<form onsubmit="event.preventDefault();lookup()"><input type="text" id="search" value="幕墙飞檐"><button class="primary">检索案例</button></form></section><section id="hits"></section>'
+ lookup()
+}
+D=view();show(1)
+</script></html>
