@@ -62,9 +62,14 @@ textarea:focus-visible{outline:none}
 .compact aside{display:none}.compact main{margin:0}
 @media(max-width:1050px){#explain{position:absolute;right:0;width:min(410px,95vw);top:68px;bottom:0;box-shadow:-10px 0 20px #1111}}
 @media(max-width:760px){aside{box-shadow:5px 0 20px #0001}main{margin:0}#bar{padding:0 12px;gap:6px}#bar small{display:none}.templates{grid-template-columns:1fr}.templates button{min-height:auto;flex-direction:row;align-items:center}.templates b{margin:0}.templates small{display:none}.inner,.empty .inner{padding:15px}.hero h1{font-size:22px}.row{gap:6px}select,input{max-width:100%}}
+#body[hidden],#knowledge[hidden]{display:none!important}
+#engine{width:100%;border:none;height:calc(100dvh - 74px)}
+#status{margin:12vh auto;max-width:640px;padding:28px}
+#bar .tabs{margin:0 0 0 16px}
+#bar .tabs .active{box-shadow:inset 0 -2px #222}
 </style>
-<aside><div class="logo" id="brand"></div><nav id="nav"></nav><hr><div class="cap">最近对话</div><div id="recent"></div><hr><small style="padding:8px">仅限模拟数据<br>请勿输入项目资料或密钥</small></aside>
-<main><div id="bar"></div><div id="body"></div></main><div id="note"></div>
+<aside><div class="logo" id="brand"></div><nav id="nav"></nav><hr><div class="cap">最近对话</div><div id="recent"></div><hr><small style="padding:8px">本机知识库 · 项目模拟<br>最近对话仅列模拟记录</small></aside>
+<main><div id="bar"></div><div id="knowledge" hidden></div><div id="body"></div></main><div id="note"></div>
 <script>
 let D,T=1,tm
 const base=[["SIM01", "演示园区甲", "施工", "施工图设计、施工", "幕墙、景观", "幕墙与景观收口", "铺装完成面遮挡幕墙排水口", "对照铺装标高、幕墙底框和排水路径，封闭前核对样板。", "重大", "模拟·接口 01", "排水孔、铺装、标高", "复核后调整铺装边界", "", "模拟"], ["SIM02", "演示园区乙", "施工", "专项深化、施工", "幕墙、景观", "幕墙与景观收口", "交界处密封施工空间不足", "检查铺装边缘和底部收边之间的施工空间及工序，留存节点照片。", "一般", "模拟·接口 02", "密封胶、缝宽、打胶", "先做交界样板", "", "模拟"], ["SIM03", "演示园区丙", "施工", "专项深化、施工", "幕墙、景观", "幕墙与景观收口", "种植池与幕墙交界防水断开", "核对种植池侧壁、泛水和幕墙底部的防水衔接。", "重大", "模拟·接口 03", "种植池、防水、泛水", "复核防水连续性", "", "模拟"], ["SIM04", "演示园区甲", "施工", "专项深化", "幕墙、飞檐", "幕墙飞檐", "锚件和焊接钢板意外外露", "对照完成面及设计意图，在深化定稿前复核收边详图。", "重大", "访谈改编·模拟", "飞檐、钢板、锚件", "复核可见范围", "", "模拟"], ["SIM05", "演示园区乙", "施工", "施工图设计、施工", "幕墙", "幕墙预埋件", "预埋件定位与结构图不一致", "对照建筑、结构和幕墙图核对预埋件轴线及标高。", "重大", "模拟·幕墙 05", "预埋件、偏位、定位", "补齐定位复核记录", "", "模拟"], ["SIM06", "演示园区丙", "交付复盘", "施工、交付复盘", "景观", "景观铺装", "道路铺装局部积水", "核对场地排水方向和雨水口位置，记录现场观察。", "一般", "模拟·景观 06", "积水、找坡", "复核排水路径", "", "模拟"], ["SIM07", "演示园区丁", "施工", "施工图设计", "建筑", "屋面", "屋面检修通道与设备冲突", "对照设备清单检查检修路线。", "一般", "模拟·建筑 07", "设备、检修", "调整布置", "", "模拟"], ["PLAN01", "演示园区甲", "方案与报规", "策划与概念", "建筑", "总图", "分期边界未表达，消防救援场地与后期建设冲突", "叠合分期总图与救援场地，核查各期独立使用条件。", "重大", "模拟·总图 A", "消防救援、分期", "补充分期图", "", "模拟"], ["PLAN02", "演示园区乙", "专项深化", "方案与报规", "建筑、幕墙", "建筑高度", "限高复核只看主体，遗漏幕墙顶部标高", "将幕墙完成面与规划条件及适用高度口径逐项对照。", "重大", "模拟·立面 B", "限高、标高", "补充剖面对照", "", "模拟"], ["PLAN03", "演示园区丙", "施工实施", "方案与报规", "建筑", "总图", "退距复核遗漏突出构件", "对照用地红线和总图核对突出构件，记录计算依据。", "重大", "模拟·总图 C", "退距、红线", "补画控制线", "", "模拟"], ["PLAN04", "演示园区甲", "施工实施", "招采与样板", "幕墙", "幕墙样板", "样板未展示转角收边，批量安装后出现色差", "在材料封样前比对转角、分格及相邻批次。", "一般", "模拟·样板 D", "转角、色差", "增加转角实样", "", "模拟"]]
@@ -281,6 +286,40 @@ async function api(a,q={}){
  return view(msg,newRisk)
 }
 async function update(a,q){try{D=await api(a,q);show(T);note(D.msg)}catch(err){note(err.message)}}
+const localOrigin='http://127.0.0.1:38761'
+let knowledgeReady=false,mode='knowledge',timer
+const root=$('body')
+function renderKnowledge(){
+ const area=$('knowledge')
+ area.hidden=T!==0||mode!=='knowledge'
+ root.hidden=!area.hidden
+ if(area.hidden)return
+ root.className=''
+ if(!$('engine'))connectEngine()
+}
+function connectEngine(){
+ clearTimeout(timer)
+ knowledgeReady=false
+ $('knowledge').innerHTML='<div id="status">正在连接本机知识库…</div><iframe id="engine" title="规范与标准问答" allow="local-network-access; loopback-network" hidden></iframe>'
+ $('engine').src=localOrigin+'/knowledge'
+ timer=setTimeout(()=>{
+  if(knowledgeReady)return
+  $('status').innerHTML='<h2>知识库尚未连接</h2><p>请在资料所在电脑运行「启动知识验证台.cmd」，如浏览器询问，请允许访问本机网络，然后点重新连接。</p><button class="primary" onclick="connectEngine()">重新连接</button> <button onclick="switchMode(1)">仅演练模拟案例</button><p class="muted">阶段核查、案例回流与案例库仍可使用。</p>'
+ },4500)
+}
+addEventListener('message',ev=>{
+ const frame=$('engine')
+ if(ev.origin!==localOrigin||!frame||ev.source!==frame.contentWindow||ev.data!=='park:ready')return
+ knowledgeReady=true
+ clearTimeout(timer)
+ $('status').hidden=true
+ frame.hidden=false
+})
+function switchMode(i){mode=i?'sample':'knowledge';show(0)}
+function knowledgeNav(){
+ $('bar').innerHTML='<button title="切换侧栏" onclick="document.body.classList.toggle(\'compact\')">'+icon(9)+'</button><b>知识问答</b>'+buttons(['规范与标准','模拟案例'],mode==='sample'?1:0,'switchMode')+(mode==='sample'?'<button class="sp" onclick="thread={turns:[]};show(0)">新对话</button>':'<button class="sp" onclick="connectEngine()">重新连接</button>')
+}
+
 const paths=[
  'M3 4h18v13H9l-6 4z M7 9h10M7 13h6',
  'M4 3h16v18H4z M8 8l1 1 2-3M13 8h4M8 15l1 1 2-3M13 15h4',
@@ -310,7 +349,7 @@ function saveTalk(){
 }
 function sidebar(){
  $('nav').innerHTML=titles.map((s,j)=>'<button class="'+(T===j?'on':'')+'" onclick="show('+j+')">'+icon(j)+s+'<small>'+(j===2?db.pending.length:j===1?D.items.length:'')+'</small></button>').join('')
- $('recent').innerHTML=chats.map((c,k)=>'<button class="'+(thread===c&&T===0?'on':'')+'" onclick="thread=chats['+k+'];show(0)">'+e(c.turns[0].q)+'</button>').join('')||'<small style="padding:12px">暂无对话</small>'
+ $('recent').innerHTML=chats.map((c,k)=>'<button class="'+(thread===c&&T===0?'on':'')+'" onclick="thread=chats['+k+'];switchMode(1)">'+e(c.turns[0].q)+'</button>').join('')||'<small style="padding:12px">暂无对话</small>'
 }
 function show(i){
  T=i
@@ -318,7 +357,8 @@ function show(i){
  sidebar()
  $('bar').innerHTML='<button title="切换侧栏" onclick="document.body.classList.toggle(\'compact\')">'+icon(9)+'</button><b>'+titles[i]+'</b><small>公开模拟版　 /　 仅当前浏览器保存</small>'+(i===0?'<button onclick="thread={turns:[]};show(0)">'+icon(5)+' 新对话</button>':'')
  $('body').className=''
- if(i===0)return drawChat()
+ renderKnowledge()
+ if(i===0){knowledgeNav();if(mode==='sample')drawChat();return}
  if(i===1){
   stage()
   const grid=document.querySelector('.grid'),[left,right]=grid.children
