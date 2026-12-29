@@ -34,10 +34,10 @@ async function start(){
  if(!window.crypto?.subtle||!window.DecompressionStream)return fail('请使用新版浏览器打开此链接')
  const secret=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code))
  const key=await crypto.subtle.importKey('raw',secret,'AES-GCM',false,['decrypt'])
- const res=await fetch('./edition.bin?v=993352c4a8802a2e',{cache:'no-cache',referrerPolicy:'no-referrer'})
+ const res=await fetch('./edition.bin?v=c0e9b6c2dda4fd02',{cache:'no-cache',referrerPolicy:'no-referrer'})
  if(!res.ok)throw Error('load')
  const parts=[],stream=res.body.getReader()
- meter.max=Number(res.headers.get('Content-Length'))||10305380
+ meter.max=Number(res.headers.get('Content-Length'))||10305557
  for(;;){
   const {done,value}=await stream.read()
   if(done)break
